@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sparkle Pop Cuties — Official Books, Music Hub &amp; Girls Merch</title>
   <meta name="description" content="Official hub for Sparkle Pop Cuties! Join Mina, Sora, Lulu, and Tiny Gooey for full-color 3D picture books on Amazon and official girls merch for ages 4–8." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff4fa3'/%3E%3Cstop offset='100%25' stop-color='%23ffe374'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 10l6.4 14.3L54 26l-11.8 10.3L45.6 52 32 43.8 18.4 52l3.4-15.7L10 26l15.6-1.7L32 10z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,10 +15,8 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand-mark" href="#top">
-        <span class="brand-badge" style="background:linear-gradient(135deg,#ff4fa3 0%,#d9369a 60%,#ffe374 100%);" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" fill="currentColor"/>
-          </svg>
+        <span class="brand-badge brand-badge-img brand-badge-spc">
+          <img src="assets/brand-icon.webp" alt="Sparkle Pop Cuties official emblem" />
         </span>
         <span class="brand-text">
           Sparkle Pop Cuties
@@ -88,26 +87,46 @@
       </div>
 
       <div class="squad-grid">
-        <div class="squad-card">
-          <div class="squad-orb" style="background:linear-gradient(135deg,#ff4fa3,#ff85c0);">M</div>
-          <h3>Mina</h3>
-          <p>Warm, encouraging lead singer who believes every friend deserves a moment in the spotlight.</p>
-        </div>
-        <div class="squad-card">
-          <div class="squad-orb" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);">S</div>
-          <h3>Sora</h3>
-          <p>Creative star choreographer with dazzling moves and a big heart for teamwork.</p>
-        </div>
-        <div class="squad-card">
-          <div class="squad-orb" style="background:linear-gradient(135deg,#f59e0b,#facc15);">L</div>
-          <h3>Lulu</h3>
-          <p>Bubbly beatmaker and sunshine optimist who turns any messy rehearsal into a dance party.</p>
-        </div>
-        <div class="squad-card">
-          <div class="squad-orb" style="background:linear-gradient(135deg,#a855f7,#ec4899);">G</div>
-          <h3>Tiny Gooey</h3>
-          <p>Starry-eyed pastel jelly sidekick who loves glitter a little too much—and hugs even more!</p>
-        </div>
+        <article class="squad-card squad-card-pink">
+          <div class="squad-portrait">
+            <img src="assets/char-mina.webp" alt="Mina with wavy pastel pink hair and glowing pink microphone" loading="lazy" />
+          </div>
+          <div class="squad-info">
+            <span class="squad-role role-pink">Lead Singer</span>
+            <h3>Mina</h3>
+            <p>Warm, encouraging lead singer who believes every friend deserves a moment in the spotlight.</p>
+          </div>
+        </article>
+        <article class="squad-card squad-card-cyan">
+          <div class="squad-portrait">
+            <img src="assets/char-sora.webp" alt="Sora with blue-streaked bob haircut and glowing cyan microphone" loading="lazy" />
+          </div>
+          <div class="squad-info">
+            <span class="squad-role role-cyan">Choreographer</span>
+            <h3>Sora</h3>
+            <p>Creative star choreographer with dazzling moves and a big heart for teamwork.</p>
+          </div>
+        </article>
+        <article class="squad-card squad-card-gold">
+          <div class="squad-portrait">
+            <img src="assets/char-lulu.webp" alt="Lulu with golden-ribbon space buns, peace sign, and glowing gold microphone" loading="lazy" />
+          </div>
+          <div class="squad-info">
+            <span class="squad-role role-gold">Beatmaker</span>
+            <h3>Lulu</h3>
+            <p>Bubbly beatmaker and sunshine optimist who turns any messy rehearsal into a dance party.</p>
+          </div>
+        </article>
+        <article class="squad-card squad-card-violet">
+          <div class="squad-portrait">
+            <img src="assets/char-tiny-gooey.webp" alt="Tiny Gooey the smiling pastel lavender sparkle jelly mascot" loading="lazy" />
+          </div>
+          <div class="squad-info">
+            <span class="squad-role role-violet">Glitter Mascot</span>
+            <h3>Tiny Gooey</h3>
+            <p>Starry-eyed pastel jelly sidekick who loves glitter a little too much—and hugs even more!</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -316,8 +335,8 @@
       <div class="footer-inner">
         <div class="footer-brand">
           <a class="brand-mark" href="#top">
-            <span class="brand-badge" style="background:linear-gradient(135deg,#ff4fa3,#ffe374);" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" fill="currentColor"/></svg>
+            <span class="brand-badge brand-badge-img brand-badge-spc">
+              <img src="assets/brand-icon.webp" alt="Sparkle Pop Cuties official emblem" />
             </span>
             <span class="brand-text">Sparkle Pop Cuties<span>Official Series Hub</span></span>
           </a>

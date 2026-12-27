@@ -99,8 +99,8 @@ a {
 }
 
 .brand-badge {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: 13px;
   background: linear-gradient(135deg, var(--bb-blue) 0%, var(--bb-cyan) 48%, var(--spc-pink) 100%);
   display: grid;
@@ -108,6 +108,21 @@ a {
   color: #fff;
   box-shadow: 0 6px 16px rgba(26, 109, 255, 0.28);
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.brand-badge-img {
+  background: #4e1455;
+  border: 1.5px solid rgba(255, 110, 180, 0.55);
+  box-shadow: 0 6px 16px rgba(217, 54, 154, 0.32);
+  padding: 0;
+}
+
+.brand-badge-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .brand-text span {
@@ -187,9 +202,9 @@ a {
 
 .hero-spc {
   background:
-    radial-gradient(circle at 15% 20%, rgba(255, 227, 116, 0.42) 0%, transparent 44%),
-    radial-gradient(circle at 86% 26%, rgba(20, 201, 201, 0.30) 0%, transparent 45%),
-    linear-gradient(135deg, #74217a 0%, #c9338b 52%, #ff6eb4 100%);
+    radial-gradient(circle at 15% 20%, rgba(255, 227, 116, 0.30) 0%, transparent 44%),
+    radial-gradient(circle at 86% 26%, rgba(20, 201, 201, 0.28) 0%, transparent 45%),
+    linear-gradient(135deg, #541463 0%, #a12075 52%, #d4388e 100%);
 }
 
 .hero::before {
@@ -248,17 +263,25 @@ a {
 }
 
 .hero-accent {
-  background: linear-gradient(90deg, #5be9ff 0%, #ffe66d 50%, #ff8fd2 100%);
+  display: inline-block;
+  background: linear-gradient(90deg, #4df3ff 0%, #8ff8ff 36%, #ffe65c 76%, #ffb824 100%);
   -webkit-background-clip: text;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 4px 12px rgba(4, 10, 32, 0.85));
 }
 
 .hero-spc .hero-accent {
-  background: linear-gradient(90deg, #fff8cc 0%, #ffe374 52%, #ffffff 100%);
+  display: inline-block;
+  background: linear-gradient(90deg, #fffdf0 0%, #ffe666 52%, #ffffff 100%);
   -webkit-background-clip: text;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 4px 12px rgba(62, 8, 56, 0.8));
 }
 
 .hero-lead {
@@ -1008,34 +1031,81 @@ a {
 .squad-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 22px;
 }
 
 .squad-card {
   background: var(--surface);
   border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  padding: 22px;
+  border: 1.5px solid var(--border);
+  padding: 14px 14px 20px;
   box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
-.squad-orb {
-  width: 48px;
-  height: 48px;
-  border-radius: 16px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 1.25rem;
-  margin-bottom: 14px;
+.squad-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
 }
+
+.squad-portrait {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fde8f4;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 24px -10px rgba(141, 33, 122, 0.3);
+}
+
+.squad-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.28s ease;
+}
+
+.squad-card:hover .squad-portrait img {
+  transform: scale(1.04);
+}
+
+.squad-card-pink .squad-portrait { box-shadow: 0 12px 26px -10px rgba(255, 79, 163, 0.45); border: 2px solid rgba(255, 79, 163, 0.45); }
+.squad-card-cyan .squad-portrait { box-shadow: 0 12px 26px -10px rgba(14, 165, 233, 0.45); border: 2px solid rgba(56, 189, 248, 0.48); }
+.squad-card-gold .squad-portrait { box-shadow: 0 12px 26px -10px rgba(245, 158, 11, 0.45); border: 2px solid rgba(250, 204, 21, 0.55); }
+.squad-card-violet .squad-portrait { box-shadow: 0 12px 26px -10px rgba(168, 85, 247, 0.45); border: 2px solid rgba(192, 132, 252, 0.52); }
+
+.squad-info {
+  padding: 0 4px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.squad-role {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.role-pink { background: #ffe6f3; color: #be1872; }
+.role-cyan { background: #e3f5ff; color: #0369a1; }
+.role-gold { background: #fff5d6; color: #9c5b00; }
+.role-violet { background: #f2ebff; color: #6d28d9; }
 
 .squad-card h3 {
   margin: 0 0 6px;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.24rem;
   font-weight: 900;
 }
 
@@ -1043,6 +1113,7 @@ a {
   margin: 0;
   font-size: 0.9rem;
   color: var(--ink-soft);
+  line-height: 1.48;
 }
 
 .roadmap-bar {
@@ -1165,11 +1236,15 @@ a {
     gap: 32px;
   }
   .hero-spc .hero-accent {
-  background: linear-gradient(90deg, #fff8cc 0%, #ffe374 52%, #ffffff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+    display: inline-block;
+    background: linear-gradient(90deg, #fffdf0 0%, #ffe666 52%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 4px 12px rgba(62, 8, 56, 0.8));
+  }
 
 .hero-lead {
     margin-left: auto;
@@ -1181,8 +1256,12 @@ a {
   .books-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .shows-grid, .squad-grid {
+  .shows-grid {
     grid-template-columns: 1fr;
+  }
+  .squad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
   .promise-grid {
     grid-template-columns: 1fr;
@@ -1252,6 +1331,31 @@ a {
   }
   .book-btns {
     grid-template-columns: 1fr;
+  }
+  .squad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .squad-card {
+    padding: 10px 10px 14px;
+    border-radius: 18px;
+  }
+  .squad-portrait {
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .squad-role {
+    font-size: 0.64rem;
+    padding: 3px 8px;
+    margin-bottom: 6px;
+  }
+  .squad-card h3 {
+    font-size: 1.04rem;
+    margin-bottom: 4px;
+  }
+  .squad-card p {
+    font-size: 0.8rem;
+    line-height: 1.4;
   }
 }
 
