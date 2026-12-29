@@ -1503,3 +1503,8 @@ a {
   .kids-audio-card { grid-template-columns: 1fr; gap: 18px; padding: 22px 20px; }
   .kids-audio-card img { max-width: 230px; margin: 0 auto; }
 }
+
+/* Footer link back to the Dylan Does AI hub */
+.footer-bottom .hub-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.footer-bottom .hub-link:hover { opacity: 0.8; }
+@media (max-width: 640px) { .footer-bottom .hub-link { display: inline-flex; align-items: center; min-height: 44px; } }
