@@ -1477,3 +1477,29 @@ a {
   audio { height: 44px; min-height: 44px; }
   .angle-pill, .merch-cat, .squad-role, .brand-sub, .hero-tagline, .lane-pill-kicker, .show-badge, .podcast-strip-label, .divider-badge { font-size: 0.6875rem; }
 }
+
+/* === Kids audio collection card, 2026-12-29 === */
+.kids-audio-card {
+  margin-top: 28px;
+  scroll-margin-top: 90px;
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 30px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-card);
+}
+.kids-audio-card img { width: 100%; height: auto; border-radius: var(--radius-sm); }
+.kids-audio-card h3 { margin: 10px 0 6px; font-family: var(--font-display); font-size: 1.4rem; line-height: 1.2; }
+.kids-audio-card p { margin: 0 0 12px; color: var(--ink-soft); }
+.kids-audio-card ul { margin: 0 0 14px; padding-left: 20px; color: var(--ink-soft); }
+.kids-audio-card audio { width: 100%; max-width: 520px; height: 44px; }
+.kids-audio-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 1000px) { .nav-link.nav-wide { display: none; } }
+@media (max-width: 768px) {
+  .kids-audio-card { grid-template-columns: 1fr; gap: 18px; padding: 22px 20px; }
+  .kids-audio-card img { max-width: 230px; margin: 0 auto; }
+}
