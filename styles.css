@@ -1508,3 +1508,38 @@ a {
 .footer-bottom .hub-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .footer-bottom .hub-link:hover { opacity: 0.8; }
 @media (max-width: 640px) { .footer-bottom .hub-link { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* === SOLO SHOP START: Shop by Character grid, 2026-12-30. Built by wire_solo221.py === */
+.section-solo { background: linear-gradient(180deg, var(--surface) 0%, var(--surface-tint) 100%); }
+.solo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.solo-card { background: var(--surface); border-radius: var(--radius-md); border: 1.5px solid var(--border); border-top: 6px solid var(--solo); box-shadow: var(--shadow-card); display: flex; flex-direction: column; overflow: hidden; scroll-margin-top: 96px; transition: transform 0.22s ease, box-shadow 0.22s ease; }
+.solo-card:hover, .solo-card:target { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.solo-art { position: relative; background: radial-gradient(circle at 50% 40%, #ffffff 0%, var(--solo-tint) 80%); aspect-ratio: 1 / 1.14; }
+.solo-art img { position: absolute; top: 16px; left: 20px; width: calc(100% - 40px); height: calc(100% - 26px); object-fit: contain; }
+.solo-body { padding: 12px 16px 18px; display: flex; flex-direction: column; flex-grow: 1; }
+.solo-color { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: var(--solo-tint); color: var(--solo-ink); font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
+.solo-card h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.3rem; font-weight: 900; }
+.solo-note { margin: 0 0 14px; font-size: 0.82rem; line-height: 1.45; color: var(--ink-soft); }
+.solo-buy { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+.solo-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 54px; padding: 7px 6px; border-radius: 13px; border: 2px solid var(--solo); background: var(--surface); color: var(--solo-ink); font-family: var(--font-display); font-weight: 800; font-size: 0.92rem; line-height: 1.15; text-align: center; transition: transform 0.16s ease, box-shadow 0.16s ease; }
+.solo-btn span { font-weight: 700; font-size: 0.78rem; white-space: nowrap; }
+.solo-btn-fill { background: var(--solo); color: var(--solo-on); }
+.solo-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -10px var(--solo); }
+.solo-btn:focus-visible { outline: 3px solid var(--solo-ink); outline-offset: 2px; }
+.solo-more { margin: 22px 0 0; text-align: center; font-size: 0.95rem; color: var(--ink-soft); }
+.solo-more a { font-family: var(--font-display); font-weight: 800; color: var(--ink); text-decoration: underline; }
+.squad-shop { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start; font-family: var(--font-display); font-weight: 800; font-size: 0.86rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1040px) { .solo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  .solo-grid { gap: 12px; }
+  .solo-art img { top: 10px; left: 10px; width: calc(100% - 20px); height: calc(100% - 16px); }
+  .solo-body { padding: 10px 10px 14px; }
+  .solo-card h3 { font-size: 1.08rem; }
+  .solo-note { font-size: 0.75rem; margin-bottom: 10px; }
+  .solo-buy { gap: 6px; }
+  .solo-btn { font-size: 0.84rem; min-height: 50px; padding: 6px 2px; border-radius: 11px; }
+  .solo-btn span { font-size: 0.72rem; }
+  .squad-shop { font-size: 0.78rem; padding-top: 4px; }
+}
+@media (max-width: 340px) { .solo-buy { grid-template-columns: 1fr; } }
+/* === SOLO SHOP END === */
